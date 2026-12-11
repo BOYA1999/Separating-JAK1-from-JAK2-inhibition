@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project: code-only repository
+/data/
+/results/
+/figures/
+/manuscript/
+/revision_notes/
+/artifacts/
+/reviews/
+/literature/
+*.docx
+*.pdf
+*.png
+*.svg
+*.zip
+*.parquet
+*.csv
+*.gz

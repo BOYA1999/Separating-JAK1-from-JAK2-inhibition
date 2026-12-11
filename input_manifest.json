@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "description": "Frozen inputs, distributed separately from this code-only repository.",
+  "files": [
+    {
+      "path": "data/raw/chembl/CHEMBL2835_IC50-Ki-Kd_nM.csv",
+      "bytes": 1306911,
+      "sha256": "0b8611dd0e60a4e9b15f62c456d19275534116264ede46acc58bd74a687e3750"
+    },
+    {
+      "path": "data/raw/chembl/CHEMBL2971_IC50-Ki-Kd_nM.csv",
+      "bytes": 1595650,
+      "sha256": "5636eeac362869c57a5d515571f654e7c01ce0453e1ab1b297fb73754b4e0281"
+    },
+    {
+      "path": "data/raw/chembl/CHEMBL2148_IC50-Ki-Kd_nM.csv",
+      "bytes": 966689,
+      "sha256": "e31ae8fad7e880234bb9159893ccde9e60d8a46514161a6e84933f66662b95bc"
+    },
+    {
+      "path": "data/raw/chembl/CHEMBL3553_IC50-Ki-Kd_nM.csv",
+      "bytes": 940338,
+      "sha256": "898f6f3b4b9c7ce08cefd69cd39b6531926bd70e5455481d2f28692bd3400cb0"
+    },
+    {
+      "path": "data/raw/source_tables/Hayashi_patents_overlap.csv",
+      "bytes": 392,
+      "sha256": "c50ab88fbaa42da65353f0c589c978f7ddb379087d1f7ada9a134c979a1bc5d5"
+    },
+    {
+      "path": "data/raw/source_tables/US20160272632A1_examples.csv",
+      "bytes": 459,
+      "sha256": "fe7ee6449a86989a42d4dc43a59d39929df253a5c165940aee657edfaba8b571"
+    },
+    {
+      "path": "data/raw/source_tables/US9216999B2_examples.csv",
+      "bytes": 194,
+      "sha256": "4432a012811fd49a7af26c6fe2f22261e5b2102aec5130ee7e30898418446a04"
+    },
+    {
+      "path": "data/raw/source_tables/US9346810B2_exact.csv",
+      "bytes": 221,
+      "sha256": "5f656f9d1b35512853b4cd19fbcd305ab4356c76b98103e5f50a23d649baea56"
+    },
+    {
+      "path": "data/raw/source_tables/US9346810B2_interval_compounds.csv",
+      "bytes": 2513,
+      "sha256": "d14199df3b4f83bf3e1c6be36e61913321e645bdc8419a784e535703b5cbc0dd"
+    },
+    {
+      "path": "data/mmp/jak.csv.gz",
+      "bytes": 3038040,
+      "sha256": "7bab3714b789c6598f2eb8165043e3c50bc67b12b4c3d88119766687cfaf63ca"
+    },
+    {
+      "path": "data/processed/jak_wide.parquet",
+      "bytes": 691385,
+      "sha256": "fa9f1a084871f98d229cbb13eabd71b79cb7aaf32ffc877a627130743c1666f2"
+    },
+    {
+      "path": "data/processed/jak12_pocket_map.csv",
+      "bytes": 1351,
+      "sha256": "5863b181012b96030fabbcb55181b3cd92dbc838069659e4b60e6f3ddca626b0"
+    },
+    {
+      "path": "data/processed/jak_crystal_chembl.parquet",
+      "bytes": 49887,
+      "sha256": "3d025c53fa736c7590e3f8ff715193079f4db4226ab86abb98c7262988b9929f"
+    },
+    {
+      "path": "data/processed/jak_crystal_divcontacts.parquet",
+      "bytes": 12732,
+      "sha256": "d48a43520e3f113da70502c5fc68984339ce82c44c15263665cf2340d9d5af76"
+    },
+    {
+      "path": "data/processed/jak_pdb_ligands.parquet",
+      "bytes": 45459,
+      "sha256": "35a3e6f19cc8622a1d7b7e38ce2b18f71552f4e46e3e2acbcdac023823834e4f"
+    },
+    {
+      "path": "data/raw/pdb/receptors/6N7A.pdb",
+      "bytes": 483003,
+      "sha256": "01b977c4a368854660d413b175666446294ed1254f324775b783f497994454cb"
+    }
+  ]
+}
