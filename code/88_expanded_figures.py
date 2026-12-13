@@ -1,8 +1,9 @@
 """Measured-neighbour, source-sensitivity and threshold figures from archived inputs.
 
-No confidence interval is attached to parent-level descriptions. Source resampling
-retains the original source weights. Raw-nM thresholds use Decimal squared medians
-so that an even number of measurements needs no rounded square root.
+The neighbourhood panels show the fraction of qualifying analogues for each
+starting compound. Source resampling retains the original source weights.
+The threshold panels use squared medians in decimal arithmetic to compare
+concentrations directly on the nM scale.
 """
 from decimal import Decimal
 import json
