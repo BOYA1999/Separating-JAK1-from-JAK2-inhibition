@@ -1,7 +1,8 @@
 """Summarise the published JAK1 comparisons in the two Table S7 files.
 
 With Python 3.9+ run `python jcamd_comparison_units.py` from the supplementary
-archive root (or supply the root as the first argument). No dependencies.
+archive root or supply its path as the first argument. The script uses the
+Python standard library and writes three CSV summaries to results/.
 All operations on observed log potencies use exact decimals.
 """
 from collections import defaultdict

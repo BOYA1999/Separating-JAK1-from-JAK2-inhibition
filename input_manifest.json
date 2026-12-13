@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Frozen inputs, distributed separately from this code-only repository.",
+  "description": "Paths, file sizes and SHA-256 checksums for the 16 analysis inputs in Online Resource 2 (ESM_2.zip).",
   "files": [
     {
       "path": "data/raw/chembl/CHEMBL2835_IC50-Ki-Kd_nM.csv",
