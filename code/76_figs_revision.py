@@ -175,7 +175,7 @@ ax.plot([0, 1.2], [0, 1.2], ls="--", lw=0.8, c="#888888")
 ax.plot([0, 1.2], [0, 1.2 * CHEM["sd_ratio"]], ls=":", lw=1.0, c="#d1495b")
 ax.set_xlim(0, 1.2); ax.set_ylim(0, 1.2)
 ax.set_xlabel("Within-scaffold SD of potency"); ax.set_ylabel("Within-scaffold SD of selectivity")
-ax.text(0.58, 0.16, f"median SD ratio {CHEM['sd_ratio']:.2f}", color="#d1495b", fontsize=6.5)
+ax.text(1.15, 0.09, f"Median SD ratio {CHEM['sd_ratio']:.2f}", ha="right", color="#d1495b", fontsize=6.5)
 ax.set_title("b  Within-scaffold dispersion", loc="left", fontweight="bold", fontsize=8.5)
 
 ax = fig.add_subplot(gs[0, 2])
@@ -183,7 +183,7 @@ gc = p.assign(cliff=p.ddp_JAK2_JAK1.abs() >= 1).groupby("core").agg(n=("cliff", 
 gc = gc[gc.n >= 20]; gc["rate"] = gc.k / gc.n * 100
 ax.hist(gc.rate, bins=np.arange(0, 106, 5), color="#d1495b", edgecolor="none")
 ax.set_xlabel("Chemotype ratio-change rate (%)"); ax.set_ylabel("Constant fragments")
-ax.text(0.45, 0.72, f"{(gc.rate==0).mean()*100:.0f}% with zero\noverdispersion {CHEM['overdispersion']['ratio']:.1f}×",
+ax.text(0.33, 0.72, f"{(gc.rate==0).mean()*100:.0f}% with zero\noverdispersion {CHEM['overdispersion']['ratio']:.1f}×",
         transform=ax.transAxes, fontsize=6.5)
 ax.set_title("c  Variation across fragments", loc="left", fontweight="bold", fontsize=8.5)
 fig.savefig(os.path.join(FIG, "fig3_chemotype.png"), dpi=600, bbox_inches="tight")
@@ -310,7 +310,7 @@ vc = d.n_div.value_counts().sort_index()
 ax.bar(vc.index, vc.values, color="#7a8fa6", width=0.65)
 for x0, y0 in zip(vc.index, vc.values):
     ax.text(x0, y0 + 0.6, f"{y0}", ha="center", fontsize=6)
-ax.set_xlabel("Divergent positions contacted"); ax.set_ylabel("JH1 ligand records")
+ax.set_ylim(0, 37); ax.set_xlabel("Divergent positions contacted"); ax.set_ylabel("JH1 ligand records")
 ax.set_title("c  Contacts per structure", loc="left", fontweight="bold", fontsize=8.5)
 
 ax = fig.add_subplot(gs[1, 1])
@@ -319,7 +319,7 @@ ax.scatter(dd.n_div + np.random.default_rng(0).uniform(-0.15, 0.15, len(dd)), dd
 ax.axhline(0, lw=0.6, c="#888888")
 rho = dd[["n_div", "S"]].corr(method="spearman").iloc[0, 1]
 ax.set_xlabel("Divergent positions contacted"); ax.set_ylabel("JAK2 $-$ JAK1 (log units)")
-ax.text(0.04, 0.90, f"Spearman ρ = {rho:.2f}, n = {len(dd)}", transform=ax.transAxes, fontsize=6.5)
+ax.set_ylim(-5, 3.5); ax.text(0.04, 0.92, f"Spearman ρ = {rho:.2f}, n = {len(dd)}", transform=ax.transAxes, fontsize=6.5)
 ax.set_title("d  Contact count does not track selectivity", loc="left", fontweight="bold", fontsize=8.5)
 fig.savefig(os.path.join(FIG, "fig5_structure.png"), dpi=600, bbox_inches="tight")
 fig.savefig(os.path.join(FIG, "fig5_structure.pdf"), bbox_inches="tight")

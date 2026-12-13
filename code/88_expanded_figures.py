@@ -63,7 +63,7 @@ def parent_figure():
     ax.set_xticks(range(6), labels, rotation=24, ha="right")
     ax.set(xlabel="Qualifying fraction within a starting compound (%)",
            ylabel="Starting compounds (%)", ylim=(0, 92))
-    ax.text(.04, .88, f"Zero qualifying neighbours\n{p.fraction.eq(0).sum():,}/{len(p):,} pooled parents", transform=ax.transAxes, fontsize=8.5)
+    ax.text(.29, .78, f"Zero qualifying neighbours\n{p.fraction.eq(0).sum():,}/{len(p):,} pooled parents", transform=ax.transAxes, fontsize=8.5)
     label(ax, "b", "Most measured neighbourhoods have no hit")
     ax = axs[1, 0]
     s = p.sort_values(["eligible_neighbours", "compound_id"], ascending=[False, True])
@@ -224,7 +224,7 @@ def threshold_figure():
     ax.set_xticks([0,1],["Does not meet","Meets"]);ax.set_yticks([0,1],["Does not meet","Meets"])
     ax.set(xlabel="Profile assessed on recorded pChEMBL grid",ylabel="Profile assessed from raw nM values")
     label(ax,"d","Boundary classifications at 25-fold / 50 nM")
-    fig.text(.08,.025,"Panel a: 3,225 JAK1-preferring partners. Panel c: 19,405 raw-nM eligible pairs, with retained JAK1 potency.\nPanel d: the fixed 84,751-pair IC50 panel; 'does not meet' includes ineligible starts. Neither axis is a validation label.",fontsize=8,color="#47535C")
+    fig.text(.08,.025,"Panel a shows 3,225 comparisons involving 662 distinct JAK1-preferring compounds.\nPanel c uses 19,405 eligible pairs. Panel d includes all 84,751 pairs and counts ineligible starts as 'does not meet'.",fontsize=8,color="#47535C")
     save(fig,"fig4_threshold_profiles")
     pd.DataFrame(curve).to_csv(RES/"Figure4_gain_curve.csv",index=False)
     pd.DataFrame([dict(max_IC50_nM=c,min_window_fold=w,qualifying=int(heat[i,j]),eligible=denominator,percent=float(rates[i,j])) for i,c in enumerate(ceilings) for j,w in enumerate(windows)]).to_csv(RES/"Figure4_raw_threshold_grid.csv",index=False)
