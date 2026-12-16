@@ -2,9 +2,29 @@
 
 This workflow compares JAK1 and JAK2 potency in matched molecular pairs. It calculates selectivity changes, tracks JAK1 potency relative to each starting compound and generates the figures.
 
-## Run the analysis
+## Choose a workflow
 
-Use Python 3.12. Extract Online Resource 2 (`ESM_2.zip`) into a folder named `ESM_2` alongside the repository. Open a terminal in the repository root and run the following commands in a Python environment.
+Use Python 3.12 in a fresh environment. The input archives are distributed separately as Online Resources. They are not included in this code repository.
+
+| Task | Local input | Instructions |
+| --- | --- | --- |
+| Extended analysis (V15), including the expanded JAK extract, external compounds, additional target systems and Figure 7 | `ESM_4.zip` | [Run the extended workflow](v15/README.md) |
+| Original frozen analysis, Figures 1–6 and comparator tables | Extracted `ESM_2.zip` | [Run the original workflow](#original-frozen-analysis) |
+
+## Extended analysis (V15)
+
+From the repository root, with the archive next to the repository, run
+
+```sh
+python -m pip install -r v15/requirements.txt
+python v15/replay.py --source "../ESM_4.zip"
+```
+
+The runner verifies the selected inputs, uses the code from this checkout and writes to a fresh directory under `runs/`. See [the V15 guide](v15/README.md) for graph reconstruction, output paths and verification. The coverage comparison reports the frozen and expanded extracts separately.
+
+## Original frozen analysis
+
+Extract Online Resource 2 (`ESM_2.zip`) into a folder named `ESM_2` alongside the repository. Open a terminal in the repository root and run the following commands in a Python environment.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -41,4 +61,5 @@ The script reads `TableS7_preference_transition.csv` and `TableS7_within_source_
 
 ## Data sources and licence
 
-The inputs use [ChEMBL 37](https://www.ebi.ac.uk/chembl/) ([database reference](https://doi.org/10.1093/nar/gkad1004)), the original patent assay tables and structural records from the [Protein Data Bank](https://www.rcsb.org/). The code is available under the [MIT licence](LICENSE). Each data source retains its own terms of use.
+The extended analysis also uses [BindingDB](https://www.bindingdb.org/) patent records. The inputs use [ChEMBL 37](https://www.ebi.ac.uk/chembl/) ([database reference](https://doi.org/10.1093/nar/gkad1004)), the original patent assay tables and structural records from the [Protein Data Bank](https://www.rcsb.org/). The code is available under the [MIT licence](LICENSE). Each data source retains its own terms of use.
+

@@ -239,3 +239,11 @@ __marimo__/
 *.parquet
 *.csv
 *.gz
+/runs/
+/ESM_2/
+/ESM_4/
+*.tiff
+*.tif
+*.fragdb
+*.smi
+
